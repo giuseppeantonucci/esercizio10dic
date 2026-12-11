@@ -2,102 +2,122 @@ package esercizio10dic;
 
 import java.util.Scanner;
 
-
 public class CellulareTest {
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
-		        Cellulare telefono = new Cellulare();
+        Cellulare telefono = new Cellulare();
 
-		        int scelta = 0;
+        int scelta = 0;
 
-		        while (scelta != 7) {
+        while (scelta != 7) {
 
-		            System.out.println();
-		            System.out.println("===== CELLULARE =====");
-		            System.out.println("1. Ricarica");
-		            System.out.println("2. Imposta tariffa");
-		            System.out.println("3. Effettua chiamata");
-		            System.out.println("4. Visualizza credito");
-		            System.out.println("5. Visualizza chiamate");
-		            System.out.println("6. Azzera chiamate");
-		            System.out.println("7. Spegni cellulare");
-		            System.out.println("=====================");
-		            System.out.println("Seleziona un'opzione:");
+            System.out.println();
+            System.out.println("===== CELLULARE =====");
+            System.out.println("1. Ricarica");
+            System.out.println("2. Imposta tariffa");
+            System.out.println("3. Effettua chiamata");
+            System.out.println("4. Visualizza credito");
+            System.out.println("5. Visualizza chiamate");
+            System.out.println("6. Azzera chiamate");
+            System.out.println("7. Spegni cellulare");
+            System.out.println("=====================");
+            System.out.println("Seleziona un'opzione:");
 
-		            scelta = scanner.nextInt();
+            scelta = scanner.nextInt();
 
-		            switch (scelta) {
+            switch (scelta) {
 
-		                case 1:
+                case 1:
 
-		                    System.out.println("Inserisci importo: 5, 10 o 25 euro");
+                    System.out.println("Inserisci importo: 5, 10 o 25 euro");
 
-		                    int importo = scanner.nextInt();
+                    int importo = scanner.nextInt();
 
-		                    telefono.ricarica(importo);
+                    telefono.ricarica(importo);
 
-		                    break;
+                    break;
 
-		                case 2:
+                case 2:
 
-		                    System.out.println("Inserisci tariffa in centesimi al minuto:");
+                    System.out.println("Inserisci tariffa in centesimi al minuto:");
 
-		                    double tariffa = scanner.nextDouble();
+                    double tariffa = scanner.nextDouble();
 
-		                    telefono.impostaTariffa(tariffa);
+                    telefono.impostaTariffa(tariffa);
 
-		                    break;
+                    break;
 
-		                case 3:
+                case 3:
 
-		                    System.out.println("Inserisci numero di telefono:");
+                    if (telefono.getCredito() <= 0) {
 
-		                    String numero = scanner.next();
+                        System.out.println("Credito insufficiente.");
 
-		                    System.out.println("Inserisci durata in minuti:");
+                    } else if (telefono.getTariffa() <= 0) {
 
-		                    int minuti = scanner.nextInt();
+                        System.out.println("Impostare prima una tariffa.");
 
-		                    telefono.chiama(numero, minuti);
+                    } else if (telefono.getCredito() < telefono.getTariffa() / 100) {
 
-		                    break;
+                        System.out.println("Credito insufficiente per chiamare.");
 
-		                case 4:
+                    } else {
 
-		                    telefono.mostraCredito();
+                        System.out.println("Inserisci numero di telefono:");
 
-		                    break;
+                        String numero = scanner.next();
 
-		                case 5:
+                        System.out.println("Inserisci durata in minuti:");
 
-		                    telefono.mostraChiamate();
+                        int minuti = scanner.nextInt();
 
-		                    break;
+                        telefono.chiama(numero, minuti);
 
-		                case 6:
+                    }
 
-		                    telefono.azzeraChiamate();
+                    break;
 
-		                    break;
+                case 4:
 
-		                case 7:
+                    telefono.mostraCredito();
 
-		                    telefono.spegni();
+                    break;
 
-		                    break;
+                case 5:
 
-		                default:
+                    telefono.mostraChiamate();
 
-		                    System.out.println("Opzione non valida.");
+                    break;
 
-		                    break;
-		            }
-		        }
+                case 6:
 
-		        scanner.close();
-		    }
+                    telefono.azzeraChiamate();
 
-	}
+                    break;
+
+                case 7:
+
+                    telefono.spegni();
+
+                    break;
+
+                default:
+
+                    System.out.println("Opzione non valida.");
+
+                    break;
+
+            }
+
+        }
+
+        scanner.close();
+
+        System.exit(0);
+
+    }
+
+}
